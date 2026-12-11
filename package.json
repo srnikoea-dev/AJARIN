@@ -1,0 +1,4 @@
+{"name":"ajarin","version":"1.0.0","private":true,
+"scripts":{"lib":"mkdir -p www/lib && cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/lib/pdf.js && cp node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2 www/lib/jakarta.woff2"},
+"dependencies":{"@capacitor/android":"^7.0.0","@capacitor/core":"^7.0.0","@capacitor/filesystem":"^7.0.0","@capacitor/share":"^7.0.0","@fontsource-variable/plus-jakarta-sans":"^5.0.0","html2pdf.js":"^0.10.2"},
+"devDependencies":{"@capacitor/cli":"^7.0.0","@capacitor/assets":"^3.0.5"}}
