@@ -1,0 +1,155 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AJARIN</title>
+<style>
+@font-face{font-family:J;src:url(lib/jakarta.woff2);font-weight:200 800}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.6 J,sans-serif;background:#f3f6fb;color:#10243f;padding:env(safe-area-inset-top) 0 104px}
+main{padding:18px;max-width:720px;margin:auto}h1{margin:0 0 4px;font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+header{text-align:center;color:#fff;background:linear-gradient(145deg,#0b3d91,#1670e8 60%,#12a8b5);border-radius:28px;padding:24px 18px;box-shadow:0 14px 30px #1457c040}
+header h1{font-size:1.9rem}header img{width:128px;filter:drop-shadow(0 8px 14px #0006)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+button,.btn{font:700 .95rem J,sans-serif;border:0;border-radius:14px;padding:13px;background:linear-gradient(135deg,#1668e3,#0e8fc9);color:#fff;box-shadow:0 5px 12px #1668e333;text-align:center;text-decoration:none;display:inline-block}
+button:active{transform:scale(.97)}button:focus-visible,.btn:focus-visible{outline:3px solid #f5b301}
+.menu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;background:#fff;color:#12355f;box-shadow:0 6px 18px #143c6e14;border:1px solid #e3ebf5}
+.menu svg{width:46px;height:46px;padding:11px;border-radius:15px;background:#e8f1ff;color:#1668e3}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;font-weight:600;margin-top:14px;color:#2b466a}
+input,select,textarea{width:100%;font:1rem J,sans-serif;padding:13px;border:1.5px solid #d5e0ee;border-radius:14px;background:#fff;margin-top:6px;color:#10243f}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#1668e3;box-shadow:0 0 0 4px #1668e320}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;background:#fff;border-radius:24px;padding:6px;box-shadow:0 10px 30px #0b2d5c2e;max-width:700px;margin:auto}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;box-shadow:none;color:#6a7f9c;padding:8px 2px;font-size:.72rem;border-radius:18px}
+nav svg{width:22px;height:22px}nav button.on{background:#e8f1ff;color:#1260d6}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.row>*{flex:1}
+.card{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3ebf5;border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 5px 14px #143c6e10}
+.card input{width:22px;height:22px;margin:0;flex:none;accent-color:#1668e3}.card span{flex:1;font-weight:600}
+.card button{padding:8px 11px;font-size:.8rem}.card .del{background:#fdecea;color:#b42318;box-shadow:none}
+details{background:#fff;border:1px solid #e3ebf5;border-radius:16px;padding:14px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+#doc{background:#fff;padding:14px;overflow-x:auto;font-size:14px;border-radius:14px;box-shadow:0 6px 18px #143c6e14}#doc table,.a4 table{border-collapse:collapse;width:100%}#doc td,#doc th,.a4 td,.a4 th{border:1px solid #000;padding:4px;vertical-align:top}.a4{font:14px/1.5 J,sans-serif;color:#000;background:#fff}
+#pv{position:fixed;inset:0;z-index:7;background:#d5deea;overflow:auto;padding:0 14px 30px}#pv .bar{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 0 10px;background:#d5deea}#pv .bar b{flex:1}#pv .bar button{padding:9px 14px}
+.pg{max-width:620px;margin:14px auto 4px;background:#fff;aspect-ratio:210/297;padding:3.4% 4.76%;box-shadow:0 8px 24px #0b2d5c30;overflow:hidden}.pg img{width:100%;display:block}.pn{text-align:center;font-size:.8rem;color:#4a6285}
+#splash{position:fixed;inset:0;z-index:9;background:#eaf6ff;display:grid;place-content:center;text-align:center}#splash img{width:220px;margin:auto}
+#load{position:fixed;inset:0;z-index:8;background:#071d3dd9;display:grid;place-content:center;justify-items:center;text-align:center;color:#fff;padding:30px}
+.spin{width:130px;height:130px;position:relative;display:grid;place-items:center}.spin:before{content:"";position:absolute;inset:0;border-radius:50%;border:6px solid #ffffff2b;border-top-color:#ffc21c;border-right-color:#2ed3c6;animation:r 1s linear infinite}
+.spin img{width:80px;animation:b 1.4s ease-in-out infinite}@keyframes r{to{transform:rotate(1turn)}}@keyframes b{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.spin img{animation:none}}
+</style>
+<div id="splash"><img src="logo.png" alt="Logo AJARIN"><h1>AJARIN</h1><p>Digitalisasi Dimulai Dari Guru</p></div>
+<main id="app"></main>
+<nav></nav>
+<script src="lib/pdf.js"></script>
+<script>
+const $=s=>document.querySelector(s),get=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}},set=(k,v)=>{try{localStorage[k]=JSON.stringify(v);return 1}catch(e){alert('Penyimpanan penuh. Hapus sebagian riwayat.')}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const show=h=>{$('#app').innerHTML=h;scrollTo(0,0)};
+setTimeout(()=>$('#splash').remove(),2200);
+
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const IC={soal:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',rpp:'M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 21V5',lkpd:'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',atp:'M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM8 17h8a3 3 0 000-6H9a3 3 0 010-6h7',prota:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',prosem:'M5 20V11M12 20V4M19 20v-6',kktp:'M9 12l2 2 4-4M12 21a9 9 0 100-18 9 9 0 000 18z',ide:'M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z'};
+$('nav').innerHTML=[['home','Beranda','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['history_','Riwayat','M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'],['panduan','Panduan','M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01'],['profil','Profil','M12 11a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],['donasi','Donasi','M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z']].map((n,i)=>`<button class="${i?'':'on'}" onclick="${n[0]}()">${ic(n[2])}${n[1]}</button>`).join('');
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b))});
+const O={jenjang:'PAUD/TK (Fase Fondasi)|SD Fase A (kelas 1-2)|SD Fase B (kelas 3-4)|SD Fase C (kelas 5-6)|SMP Fase D (kelas 7-9)|SMA/SMK Fase E (kelas 10)|SMA/SMK Fase F (kelas 11-12)',
+bentuk_kktp:'Rubrik 4 level|Deskripsi kriteria|Interval nilai|Checklist',kelas:'TK A|TK B|1|2|3|4|5|6|7|8|9|10|11|12',semester:'Ganjil|Genap',kurikulum:'Kurikulum Merdeka|Kurikulum 2013',
+jenis_soal:'Pilihan Ganda|Pilihan Ganda Kompleks|Esai|Benar/Salah|Menjodohkan|Isian Singkat|Campuran',tingkat_kesulitan:'Campuran|Mudah|Sedang|Sulit|HOTS',level_kognitif:'C1-C6|C1-C2|C3-C4|C4-C6',jumlah_pilihan:'4|3|5',
+bentuk_pengerjaan:'Individu|Kelompok',kegiatan_inti:'Rinci dan mendalam|Ringkas'};
+const LONG=/kondisi|tantangan|tujuan|materi|sumber|capaian|karakteristik|kalender|keterangan|data_|elemen|sarana|kegiatan_sekolah|proporsi/;
+const base='jenjang kelas mata_pelajaran kurikulum semester ';
+const T={
+soal:['Soal',base+'materi tujuan_pembelajaran jenis_soal proporsi_campuran jumlah_soal tingkat_kesulitan level_kognitif jumlah_pilihan sumber_materi',
+'Buat soal evaluasi. Jumlah soal harus persis, bernomor, tidak duplikat atau ambigu, tidak di luar materi, pengecoh masuk akal, satu jawaban benar kecuali PG kompleks, teks bacaan ditulis lengkap. Campuran kesulitan: 30% mudah, 40% sedang, 30% sulit. HOTS: utamakan analisis, evaluasi, penerapan. Esai disertai pedoman dan rubrik. Struktur: A Identitas Penilaian, B Petunjuk, C Soal, D Kunci Jawaban, E Kisi-kisi (Nomor, Materi, TP, Indikator, Level C1-C6, Bentuk, Kesulitan), F Pembahasan, G Pedoman Penilaian.'],
+rpp:['RPP',base+'fase materi alokasi_waktu tujuan_pembelajaran model_pembelajaran metode_pembelajaran pendekatan karakteristik_siswa sarana_prasarana kegiatan_inti',
+'Susun RPP: A Identitas, B Tujuan, C Kompetensi Awal, D Karakteristik Peserta Didik, E Sarana Prasarana, F Model dan Metode, G Langkah (Pendahuluan, Inti sesuai tingkat rincian yang dipilih, Penutup) dengan durasi yang totalnya sama dengan alokasi, H Asesmen diagnostik, formatif, sumatif beserta instrumen, I Diferensiasi, J Remedial dan Pengayaan, K Refleksi.'],
+lkpd:['LKPD',base+'fase materi tujuan_pembelajaran jenis_aktivitas bentuk_pengerjaan alokasi_waktu tingkat_kesulitan jumlah_aktivitas media_pembelajaran',
+'Susun LKPD yang benar-benar bisa dikerjakan siswa, sesuai jenjang: Identitas (nama siswa dan nomor absen kosong), Judul, Tujuan, Petunjuk, Informasi Singkat, Kegiatan, Lembar Jawaban dengan ruang kosong cukup, Kesimpulan, Refleksi, Rubrik Penilaian. Gambar hanya dideskripsikan sebagai kebutuhan, jangan dianggap tersedia.'],
+atp:['ATP & TP',base+'fase tahun_ajaran capaian_pembelajaran materi_pokok alokasi_waktu jumlah_pertemuan karakteristik_siswa',
+'Susun TP dan ATP dengan kata kerja operasional terukur: Identitas, CP (hanya dari input, jangan mengarang; jika kosong minta dilengkapi), tabel TP (No, Elemen, TP, Materi, Kompetensi, Indikator), tabel ATP (Urutan, TP, Materi, Waktu, Semester, Prasyarat), Pemetaan Semester, Catatan Pengembangan.'],
+prota:['Prota',base.replace('semester ','')+'fase npsn tahun_ajaran capaian_pembelajaran elemen tujuan_pembelajaran materi_pokok total_jp jp_per_minggu alokasi_semester_ganjil alokasi_semester_genap kalender_pendidikan minggu_efektif keterangan',
+'Susun Program Tahunan: Identitas, Dasar Penyusunan, tabel (No, Semester, Elemen, TP, Materi, JP, Bulan, Keterangan), Rekapitulasi JP, Catatan. Total ganjil + genap harus sama dengan total JP. Jangan mengarang CP, kalender, atau minggu efektif; labeli asumsi dan beri peringatan bila tidak sesuai.'],
+prosem:['Prosem',base+'fase npsn tahun_ajaran data_prota capaian_pembelajaran tujuan_pembelajaran materi_pokok jp_per_minggu alokasi_jp_semester kalender_pendidikan minggu_efektif tanggal_mulai tanggal_akhir kegiatan_sekolah',
+'Susun Program Semester konsisten dengan Prota: Identitas, Dasar Penyusunan, tabel (No, Bulan, Minggu ke, TP, Materi, JP, Keterangan termasuk asesmen, remedial, pengayaan, libur), Rekapitulasi minggu dan JP beserta selisih, Catatan. Jangan mengarang tanggal libur atau minggu efektif; labeli asumsi.'],
+kktp:['KKTP',base+'fase materi capaian_pembelajaran tujuan_pembelajaran bentuk_kktp',
+'Susun Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) sesuai bentuk yang dipilih: Identitas, tabel per TP (TP, Indikator, Kriteria atau deskripsi untuk empat level: Perlu bimbingan, Cukup, Baik, Sangat baik, Interval nilai sebagai usulan yang dapat disesuaikan kebijakan satuan pendidikan, Teknik dan instrumen asesmen), lalu Tindak Lanjut (remedial, pengayaan). Kriteria harus terukur dan dapat diamati. Jangan mengarang CP; pakai hanya dari input.'],
+ide:['Ide Mengajar',base+'materi tujuan_pembelajaran alokasi_waktu jumlah_siswa kondisi_sarana kondisi_siswa tantangan_guru',
+'Beri inspirasi mengajar yang REALISTIS sesuai kondisi sarana dan kondisi siswa dari input; jangan menyarankan alat atau media yang tidak tersedia kecuali sebagai opsi tambahan yang diberi label. Struktur: 1 Ringkasan situasi, 2 Tiga alternatif cara mengajar (nama, gambaran singkat, mengapa cocok, langkah garis besar), 3 Media dan alat (utamakan murah/lokal, sertakan opsi tanpa listrik atau tanpa internet bila relevan), 4 Metode dan strategi, 5 Diferensiasi untuk kondisi siswa, 6 Asesmen (diagnostik, formatif, sumatif) dengan contoh singkat, 7 Cara menjawab tantangan guru, 8 Risiko dan solusi cadangan. Ini inspirasi, bukan dokumen resmi.',1]};
+const nice=k=>k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase()).replace(/\b(jp|npsn)\b/gi,m=>m.toUpperCase());
+
+function home(){show(`<header><img src="logo.png" alt="Logo AJARIN"><h1>AJARIN</h1><div>Digitalisasi Dimulai Dari Guru</div></header>
+<div class="menu">${Object.entries(T).map(([k,v])=>`<button onclick="bukaForm('${k}')">${ic(IC[k])}Buat ${v[0]}</button>`).join('')}</div>
+<p style="text-align:center">Dikembangkan oleh Niko EA, M.Pd.</p>`)}
+
+let KAL=null;
+function bukaForm(k){KAL=null;const d=get('f_'+k,{});show(`<h1>Buat ${T[k][0]}</h1>`+T[k][1].split(' ').map(f=>`<label>${nice(f)}${O[f]?`<select data-f="${f}">${O[f].split('|').map(o=>`<option ${d[f]==o?'selected':''}>${o}</option>`).join('')}</select>`
+:LONG.test(f)?`<textarea data-f="${f}" rows="3">${esc(d[f])}</textarea>`:`<input data-f="${f}" value="${esc(d[f])}">`}${f=='kalender_pendidikan'?'<input type="file" accept=".pdf,image/*,.txt,.csv" onchange="kal(this)"><small>Unggah kalender pendidikan (PDF, foto, TXT, CSV; maks 8 MB) agar dibaca AI. File Word/Excel: simpan dulu sebagai PDF.</small>':''}</label>`).join('')+`<div class="row"><button id="go" onclick="make('${k}')">Buat dengan AI</button></div>`)}
+
+function kal(el){const f=el.files[0];KAL=null;if(!f)return;if(f.size>8e6){el.value='';return alert('File maksimal 8 MB.')}
+const r=new FileReader();if(/^text\//.test(f.type)||/\.(txt|csv)$/i.test(f.name)){r.onload=()=>KAL={name:f.name,text:r.result.slice(0,30000)};r.readAsText(f)}
+else if(/pdf|^image\//.test(f.type)){r.onload=()=>KAL={name:f.name,mime:f.type,data:r.result.split(',')[1]};r.readAsDataURL(f)}
+else{el.value='';alert('Format tidak didukung. Gunakan PDF, foto, TXT, atau CSV.')}}
+async function ai(p,F){const s=get('profil',{});if(!s.api_key)throw Error('Isi API Key di menu Profil.');
+const gem=s.penyedia!='OpenAI Compatible',model=s.model||(gem?'gemini-flash-latest':'');
+const r=await fetch(gem?`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`:s.base_url.replace(/\/$/,'')+'/chat/completions',{method:'POST',
+headers:{'Content-Type':'application/json',...(gem?{'x-goog-api-key':s.api_key}:{Authorization:'Bearer '+s.api_key})},
+body:JSON.stringify(gem?{contents:[{parts:[{text:p},...(F?.data?[{inline_data:{mime_type:F.mime,data:F.data}}]:[])]}]}:{model,messages:[{role:'user',content:F?.data?[{type:'text',text:p},F.mime=='application/pdf'?{type:'file',file:{filename:F.name,file_data:'data:application/pdf;base64,'+F.data}}:{type:'image_url',image_url:{url:`data:${F.mime};base64,${F.data}`}}]:p}]})});
+const j=await r.json();if(!r.ok)throw Error(j.error?.message||'Galat '+r.status);
+const c=gem?j.candidates?.[0]:j.choices?.[0];const t=gem?c?.content?.parts?.map(x=>x.text||'').join(''):c?.message?.content;
+if(!t)throw Error('AI tidak mengirim hasil.');
+return t.replace(/^```(html)?|```$/gm,'')+(/MAX_TOKENS|length/.test(c.finishReason||c.finish_reason)?'<p><b>PERINGATAN: hasil terpotong. Kurangi jumlah soal atau isi.</b></p>':'')}
+
+function clean(h){const d=new DOMParser().parseFromString(h,'text/html');d.querySelectorAll('script,style,iframe,object,embed,link,meta,img,form').forEach(e=>e.remove());
+d.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(a=>{if(!/^(colspan|rowspan)$/.test(a.name))e.removeAttribute(a.name)}));return d.body.innerHTML}
+
+function kop(){const s=get('profil',{}),im=k=>s[k]?`<img src="${s[k]}" width="70">`:'';
+return `<table style="width:100%;border:0;border-bottom:3px solid #000"><tr><td style="border:0;width:80px">${im('logo_kab')}</td><td style="border:0;text-align:center"><b>${esc(s.induk_instansi)}</b><br><b style="font-size:18px">${esc(s.nama_sekolah)}</b><br>${esc(s.alamat_sekolah)}</td><td style="border:0;width:80px">${im('logo_sekolah')}</td></tr></table>`}
+function sign(){const s=get('profil',{});return `<br><table style="width:100%;border:0"><tr>${[['Kepala Sekolah','kepsek'],['Guru','guru']].map(([a,b])=>`<td style="border:0;width:50%">${b=='kepsek'?'Mengetahui,<br>':'<br>'}${a}<br><br><br><br><b><u>${esc(s['nama_'+b])||'....................'}</u></b><br>NIP. ${esc(s['nip_'+b])}</td>`).join('')}</tr></table>`}
+
+async function make(k){const d={};document.querySelectorAll('[data-f]').forEach(e=>d[e.dataset.f]=e.value.trim());set('f_'+k,d);
+if(!d.mata_pelajaran||!(d.materi||d.materi_pokok||d.capaian_pembelajaran))return alert('Isi mata pelajaran dan materi/CP.');
+const s=get('profil',{});const done=loading();
+try{const h=await ai(`Anda asisten ahli perencanaan pembelajaran. ${T[k][2]}
+Bahasa Indonesia formal. Data kosong diisi asumsi wajar, tetapi jangan mengarang identitas, sumber materi, CP resmi, atau kalender. Periksa ulang hasil sebelum menjawab. Jawab HANYA fragmen HTML (h2,h3,p,ol,ul,li,table,tr,th,td), tanpa markdown, tanpa kop surat dan tanda tangan, tanpa penjelasan proses.
+Nama sekolah: ${s.nama_sekolah||'-'}; Guru: ${s.nama_guru||'-'} NIP ${s.nip_guru||'-'}
+Data: ${JSON.stringify(d)}${KAL?.text?'\nIsi file kalender pendidikan:\n'+KAL.text:''}${KAL?.data?'\nFile kalender pendidikan terlampir: baca dan jadikan sumber utama minggu efektif, libur, dan kegiatan. Jika tidak terbaca, katakan terus terang dan jangan mengarang.':''}`,KAL);
+const x={id:Date.now(),judul:`${T[k][0]} - ${d.mata_pelajaran} - Kelas ${d.kelas}`,html:T[k][3]?clean(h):kop()+clean(h)+sign()},a=get('riwayat',[]);a.unshift(x);set('riwayat',a);done();view(x)}
+catch(e){done();alert(e.message)}}
+function loading(T,M){const m=M||['Membaca data Anda','Menyusun isi dokumen','Merapikan tabel dan format','Memeriksa hasil'],d=document.createElement('div');d.id='load';d.setAttribute('role','status');
+d.innerHTML='<div class="spin"><img src="logo.png" alt=""></div><h1 style="margin-top:22px">'+(T||'AI sedang bekerja')+'</h1><div id="lm"></div><small></small>';document.body.append(d);
+let t=0;const tick=()=>{d.querySelector('#lm').textContent=m[Math.min(t/8|0,m.length-1)]+'...';d.querySelector('small').textContent=t+++' detik, jangan tutup aplikasi'};tick();const id=setInterval(tick,1000);return()=>{clearInterval(id);d.remove()}}
+
+let cur;
+function view(x){cur=x;show(`<h1>${esc(x.judul)}</h1><p>Ketuk teks untuk mengedit. Periksa hasil AI sebelum digunakan.</p><div class="row"><button onclick="save()">Simpan</button><button onclick="out('doc')">Word</button><button onclick="out('pdf')">PDF</button><button onclick="pratinjau()">Pratinjau A4</button><button onclick="out('csv')">CSV</button></div><div id="doc" contenteditable>${x.html}</div>`)}
+function save(q){const a=get('riwayat',[]),i=a.findIndex(y=>y.id==cur.id);cur.html=$('#doc').innerHTML;if(i>=0)a[i]=cur;if(set('riwayat',a)&&!q)alert('Tersimpan')}
+const PO={margin:10,html2canvas:{scale:1.5},jsPDF:{format:'a4'},pagebreak:{mode:['css','legacy'],avoid:'tr'}};
+function a4(){const n=document.createElement('div');n.className='a4';n.innerHTML=$('#doc').innerHTML;n.querySelectorAll(':scope>section').forEach(s=>s.removeAttribute('style'));return n}
+const a4parts=n=>{const S=n.querySelectorAll(':scope>section');return S.length?[...S]:[n]};
+async function pratinjau(){save(1);const done=loading('Menyiapkan pratinjau',['Menata halaman A4']),pages=[];
+try{for(const p of a4parts(a4())){let c;await html2pdf().set(PO).from(p).toCanvas().get('canvas').then(x=>c=x);const ph=Math.floor(c.width*277/190);
+for(let y=0;y<c.height;y+=ph){const t=document.createElement('canvas');t.width=c.width;t.height=Math.min(ph,c.height-y);const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,t.width,t.height);g.drawImage(c,0,y,c.width,t.height,0,0,c.width,t.height);pages.push(t.toDataURL('image/jpeg',.75))}}
+const v=document.createElement('div');v.id='pv';v.innerHTML=`<div class="bar"><b>Pratinjau A4 (${pages.length} halaman)</b><button onclick="out('pdf')">Unduh PDF</button><button style="background:#fff;color:#12355f" onclick="$('#pv').remove()">Tutup</button></div>`+pages.map((s,i)=>`<div class="pg"><img src="${s}" alt="Halaman ${i+1}"></div><div class="pn">Halaman ${i+1} dari ${pages.length}</div>`).join('');document.body.append(v)}
+catch(e){alert('Gagal membuat pratinjau: '+e.message)}finally{done()}}
+async function out(t){save(1);const name=cur.judul.replace(/[^\w-]+/g,'_')+'.'+t;let blob;
+try{if(t=='pdf'){const L=a4parts(a4());let w=html2pdf().set(PO).from(L[0]).toPdf();L.slice(1).forEach(p=>w=w.get('pdf').then(d=>{d.addPage()}).from(p).toContainer().toCanvas().toPdf());blob=await w.outputPdf('blob')}
+else if(t=='csv')blob=new Blob(['\ufeff'+[...$('#doc').querySelectorAll('tr,h2,h3,p,li')].filter(e=>!e.closest('td,th')).map(e=>(e.tagName=='TR'?[...e.cells]:[e]).map(c=>'"'+c.innerText.trim().replace(/"/g,'""').replace(/^[=+\-@]/,"'$&")+'"').join(';')).join('\r\n')]);
+else blob=new Blob([`<html><head><meta charset="utf-8"><style>body{font-family:'Plus Jakarta Sans',Calibri;font-size:11pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px}</style></head><body>${$('#doc').innerHTML}</body></html>`],{type:'application/msword'});
+const P=window.Capacitor?.Plugins;if(!P?.Filesystem){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();return}
+const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)});
+const {uri}=await P.Filesystem.writeFile({path:name,data,directory:'CACHE'});await P.Share.share({title:name,files:[uri]})}
+catch(e){if(!/cancel/i.test(e.message))alert('Gagal ekspor: '+e.message)}}
+
+function history_(){const a=get('riwayat',[]);show('<h1>Riwayat</h1>'+(a.length?'<p>Centang minimal dua dokumen untuk digabung menjadi satu file.</p>'+a.map(x=>`<div class="card"><input type="checkbox" value="${x.id}" onchange="hitung()" aria-label="Pilih"><span>${esc(x.judul)}</span><button onclick="view(get('riwayat',[]).find(y=>y.id==${x.id}))">Buka</button><button class="del" onclick="del(${x.id})">Hapus</button></div>`).join('')+'<div class="row"><button id="gab" onclick="gabung()">Gabungkan (0)</button></div>':'<p>Belum ada dokumen. Buat dari Beranda.</p>'))}
+const pilih=()=>[...document.querySelectorAll('.card input:checked')].map(e=>+e.value);
+function hitung(){$('#gab').textContent=`Gabungkan (${pilih().length})`}
+function gabung(){const ids=pilih(),a=get('riwayat',[]);if(ids.length<2)return alert('Pilih minimal dua dokumen.');
+const html=a.filter(x=>ids.includes(x.id)).reverse().map(x=>x.html.startsWith('<section')?x.html:`<section>${x.html}</section>`).join('').replace(/<section[^>]*>/g,(m,i)=>i?'<section style="page-break-before:always">':'<section>');
+const x={id:Date.now(),judul:`Gabungan ${ids.length} dokumen - ${new Date().toLocaleDateString('id-ID')}`,html};a.unshift(x);if(set('riwayat',a))view(x)}
+function panduan(){show('<h1>Panduan</h1>'+[['Siapkan profil','Buka Profil, unggah kedua logo, isi data sekolah, kepala sekolah, dan guru, lalu Simpan profil.'],['Pasang API Key','Di Profil, ketuk tombol Ambil API Key, masuk ke akun Anda, buat key, salin, tempel di kolom Api key, lalu simpan.'],['Buat dokumen','Pilih menu di Beranda, isi formulir, lalu ketuk Buat dengan AI. Perlu internet. Di Prota dan Prosem, kalender pendidikan bisa diunggah (PDF atau foto) agar dibaca AI.'],['Periksa dan ekspor','Ketuk teks untuk mengedit, Simpan, lalu pilih Word, PDF, atau CSV. Selalu periksa hasil AI.'],['Gabungkan dokumen','Di Riwayat, centang beberapa dokumen lalu ketuk Gabungkan. Urutannya dari yang paling lama dibuat.'],['Jika gagal','Cek internet, API Key, dan kuota. Bila hasil terpotong, kurangi jumlah soal.']].map(([a,b],i)=>`<details ${i?'':'open'}><summary>${a}</summary><p>${b}</p></details>`).join(''))}
+function del(id){if(confirm('Hapus dokumen ini?')){set('riwayat',get('riwayat',[]).filter(y=>y.id!=id));history_()}}
+
+function profil(){const s=get('profil',{}),I=(k,t='text')=>`<label>${nice(k)}<input type="${t}" data-p="${k}" value="${esc(s[k])}"></label>`,
+F=(k,l)=>`<label>${l}<input type="file" accept="image/*" onchange="logo(this,'${k}')"></label><img id="${k}" src="${s[k]||''}" width="70" alt="">`;
+show('<h1>Profil</h1>'+F('logo_kab','Logo Kabupaten/Kota (kiri)')+F('logo_sekolah','Logo sekolah (kanan)')+['induk_instansi','nama_sekolah','alamat_sekolah','nama_kepsek','nip_kepsek','nama_guru','nip_guru'].map(k=>I(k)).join('')
++`<h1 style="margin-top:20px">Pengaturan AI</h1><label>Penyedia<select data-p="penyedia"><option>Gemini</option><option ${s.penyedia=='OpenAI Compatible'?'selected':''}>OpenAI Compatible</option></select></label>`+I('api_key','password')+'<div class="row"><a class="btn" href="https://aistudio.google.com/apikey">Ambil API Key Gemini</a><a class="btn" href="https://platform.openai.com/api-keys">Ambil API Key OpenAI</a></div>'+I('model')+I('base_url')
++'<p>Gemini: cukup isi API Key (dari Google AI Studio). OpenAI Compatible: isi juga model dan Base URL.</p><div class="row"><button onclick="saveP()">Simpan profil</button></div>')}
+function logo(el,k){const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),r=200/Math.max(i.width,i.height);c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const s=get('profil',{});s[k]=c.toDataURL();set('profil',s);$('#'+k).src=s[k]};if(el.files[0])i.src=URL.createObjectURL(el.files[0])}
+function saveP(){const s=get('profil',{});document.querySelectorAll('[data-p]').forEach(e=>s[e.dataset.p]=e.value.trim());if(set('profil',s))alert('Profil tersimpan')}
+
+function donasi(){show(`<h1>Donasi</h1><p>Kamu suka dengan aplikasi ini? Bantu kami agar aplikasi ini tetap berkembang dan gratis dengan memberikan donasi seikhlasnya.</p><p>GoPay<br><b style="font-size:1.6rem">083179702742</b></p><button onclick="navigator.clipboard.writeText('083179702742').then(()=>alert('Nomor disalin'))">Salin nomor GoPay</button>`)}
+home();
+</script></html>
